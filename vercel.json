@@ -4,6 +4,10 @@
     {
       "source": "/program",
       "destination": "/index.html"
+    },
+    {
+      "source": "/about/events",
+      "destination": "/index.html"
     }
   ]
 }
