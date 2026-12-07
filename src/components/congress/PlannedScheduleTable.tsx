@@ -28,7 +28,10 @@ type ScheduleRow = {
   speaker?: string;
   location?: string;
   variant?: ScheduleVariant;
+  children?: ScheduleChildRow[];
 };
+
+type ScheduleChildRow = Omit<ScheduleRow, "start" | "finish" | "duration" | "children">;
 
 type ScheduleDay = {
   title: string;
@@ -111,8 +114,8 @@ const scheduleDays: ScheduleDay[] = [
         finish: "10:50",
         duration: "30 mins",
         activity: "Plenary 1",
-        description: "TBC",
-        speaker: "TBC",
+        description: "State of the Ranger, Ranger Charter and Ranger Recognition",
+        speaker: "Chris Galliers, Jonathan Churcher, Monica Alvarez",
         location: "Main Plenary",
         variant: "plenary",
       },
@@ -121,8 +124,8 @@ const scheduleDays: ScheduleDay[] = [
         finish: "11:25",
         duration: "30 mins",
         activity: "Plenary 2",
-        description: "TBC",
-        speaker: "TBC",
+        description: "Mental Health: A Changing Role for A Changing World",
+        speaker: "Muhammad Ikbal Putera",
         location: "Main Plenary",
         variant: "plenary",
       },
@@ -150,8 +153,44 @@ const scheduleDays: ScheduleDay[] = [
         duration: "90 mins",
         activity: "Workshops",
         description: "Delegates to go to one of six workshop locations.",
-        location:
-          "Workshop 1: 200 PAX\nWorkshop 2: 90 PAX\nWorkshop 3: female ranger working group\nWorkshop 4: 30 PAX\nWorkshop 5: 200 PAX\nWorkshop 6: 40 PAX",
+        children: [
+          {
+            activity: "Workshop 1: Mental Health",
+            speaker: "Mark Caughlan, Amanda Dudgeon, Louise de Bruin, Francidete Ferreira",
+            location: "200 PAX",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 2: Technology",
+            speaker: "Rohit Singh, Jordan Steward",
+            location: "90 PAX",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 3: Leadership",
+            speaker: "Benson Kanyembo, Patrick Chisale, Abrhaham Njenga",
+            location: "TBC",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 4: Rangers in conflict zones",
+            speaker: "Michael Grossmann, Alain Mukiranya",
+            location: "30 PAX",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 5: Female Rangers",
+            speaker: "Edward Huitarau, Holly Budge, Hamera Aisha, Maria Garcia, Alexis Gjardo",
+            location: "200 PAX\nFemale ranger working group",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 6: Junior Rangers",
+            speaker: "Zsofia Szekeres, Mario Schmid, Domtilah Wakesho, Monica Alvarez, Ryan Finchum",
+            location: "40 PAX",
+            variant: "workshop",
+          },
+        ],
         variant: "workshop",
       },
       {
@@ -215,8 +254,8 @@ const scheduleDays: ScheduleDay[] = [
         finish: "11:30",
         duration: "30 mins",
         activity: "Plenary 3",
-        description: "TBC",
-        speaker: "TBC",
+        description: "Honouring Their Sacrifice, Supporting Their Families: The Power of Partnership",
+        speaker: "Jennifer Mann, Louise de Bruin, Rohit Singh",
         location: "Main plenary hall",
         variant: "plenary",
       },
@@ -225,8 +264,8 @@ const scheduleDays: ScheduleDay[] = [
         finish: "12:15",
         duration: "30 mins",
         activity: "Plenary 4",
-        description: "TBC",
-        speaker: "TBC",
+        description: "How Women and Technology Are Reshaping the Future of Conservation",
+        speaker: "Holly Budge",
         location: "Main plenary hall",
         variant: "plenary",
       },
@@ -235,8 +274,8 @@ const scheduleDays: ScheduleDay[] = [
         finish: "13:00",
         duration: "30 mins",
         activity: "Plenary 5",
-        description: "TBC",
-        speaker: "TBC",
+        description: "Experiences in the training and capacity development of rangers from a historical perspective and the process of developing a standardized minimum curriculum in Latin America",
+        speaker: "Federación Latinoamericana de Guardaparques",
         location: "Main plenary hall",
         variant: "plenary",
       },
@@ -254,8 +293,44 @@ const scheduleDays: ScheduleDay[] = [
         duration: "90 mins",
         activity: "Workshops",
         description: "Delegates to go to one of six locations.",
-        location:
-          "Workshop 7: 200 PAX\nWorkshop 8: 200 PAX\nWorkshop 9: 200 PAX\nWorkshop 10: 90 PAX\nWorkshop 11: 40 PAX\nWorkshop 12: 30 PAX",
+        children: [
+          {
+            activity: "Workshop 7: Ranger Training",
+            speaker: "Alice Peretie, Anthony Coe, Daniel Muoz, Federación Latinoamericana de Guardaparques (FLG)",
+            location: "200 PAX",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 8: Marine Rangers",
+            speaker: "Aparicio Felipe Collaguazo Yaguachi, Nicolas Manterola, Donaxi Borjes Flores, Ronan Rivoal",
+            location: "200 PAX",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 9: Rangers and IPLC's",
+            speaker: "Carly Quisenberry, Larissa Hale, Marco Antonio Arenas, Victor Salvatierra, Lillian Apaza Vargas, Katerine Palacio Ayala",
+            location: "200 PAX",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 10: Ranger Associations",
+            speaker: "George Malolakis, Antuel Sanchez, Asociacion Uruguaya de Guardaparques",
+            location: "90 PAX",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 11: Legal Frameworks",
+            speaker: "Federico Mira, Nicolas Ferrari, Asociacion Uruguaya de Guardaparques",
+            location: "40 PAX",
+            variant: "workshop",
+          },
+          {
+            activity: "Workshop 12: Community Conservation",
+            speaker: "David Mullins, Wendy Cliff, Sofia Nazar",
+            location: "30 PAX",
+            variant: "workshop",
+          },
+        ],
         variant: "workshop",
       },
       {
@@ -270,10 +345,21 @@ const scheduleDays: ScheduleDay[] = [
         start: "16:30",
         finish: "19:00",
         duration: "150 mins",
-        activity: "Workshops",
-        description: "Delegates to go to one of six locations.",
-        location:
-          "Workshop 13\nWorkshop 14\nWorkshop 15\nWorkshop 16\nWorkshop 17\nWorkshop 18",
+        activity: "Interactive sessions",
+        description: "Delegates to go to one of six interactive sessions.",
+        children: [
+          {
+            activity: "Interactive session 1: Emotionally healthy rangers",
+            speaker: "Therese Hutchins, Grant Miller",
+            variant: "workshop",
+          },
+          {
+            activity: "Interactive sessions 2-6",
+            description: "Still to be confirmed",
+            speaker: "TBC",
+            variant: "workshop",
+          },
+        ],
         variant: "workshop",
       },
       {
@@ -374,8 +460,8 @@ const scheduleDays: ScheduleDay[] = [
         finish: "9:55",
         duration: "30 mins",
         activity: "Plenary 6",
-        description: "TBC",
-        speaker: "TBC",
+        description: "Surprise",
+        speaker: "Surprise",
         location: "Main plenary hall",
         variant: "plenary",
       },
@@ -482,7 +568,7 @@ const scheduleDays: ScheduleDay[] = [
 const PlannedScheduleTable = () => {
   const thClass =
     "border border-forest-deep/30 bg-forest-mist px-3 py-2 text-left text-xs font-bold text-forest-deep";
-  const tdClass = "border border-forest-deep/20 px-3 py-2 text-xs text-forest-deep";
+  const tdClass = "border border-forest-deep/20 px-3 py-2 align-top text-xs text-forest-deep";
   const variantClasses: Record<ScheduleVariant, string> = {
     registration: "bg-earth-brown/10 font-semibold",
     meal: "bg-gold-warm/35 font-semibold",
@@ -518,62 +604,121 @@ const PlannedScheduleTable = () => {
     <span className="whitespace-pre-line">{value ?? ""}</span>
   );
 
-  return (
-    <table className="min-w-[1420px] w-full border-collapse bg-card text-left">
-      <colgroup>
-        <col className="w-[80px]" />
-        <col className="w-[80px]" />
-        <col className="w-[105px]" />
-        <col className="w-[245px]" />
-        <col className="w-[560px]" />
-        <col className="w-[160px]" />
-        <col className="w-[190px]" />
-      </colgroup>
-      <tbody>
-        <tr>
-          <td
-            rowSpan={2}
-            className="border border-forest-deep/30 bg-forest-primary/25 px-3 py-3 text-center text-sm font-bold text-forest-deep"
-          >
-            19-23 April 2027
-          </td>
-          <td
-            colSpan={6}
-            className="border border-forest-deep/30 bg-forest-primary/25 px-3 py-2 text-center text-sm font-bold uppercase text-forest-deep"
-          >
-            11th IRF World Ranger Congress - Program
-          </td>
-        </tr>
-        <tr>
-          <td
-            colSpan={6}
-            className="border border-forest-deep/30 bg-forest-primary/25 px-3 py-2 text-center text-sm font-semibold text-forest-deep"
-          >
-            "Recognising Rangers: Advancing the profession to safeguard our future"
-          </td>
-        </tr>
+  const renderRow = (row: ScheduleRow, isChild = false) => (
+    <tr key={row.activity}>
+      {isChild ? (
+        <td colSpan={3} className={`${tdClass} bg-rose-50`} />
+      ) : (
+        <>
+          <td className={tdClass}>{cellContent(row.start)}</td>
+          <td className={tdClass}>{cellContent(row.finish)}</td>
+          <td className={tdClass}>{cellContent(row.duration)}</td>
+        </>
+      )}
+      <td className={`${tdClass} ${row.variant ? variantClasses[row.variant] : ""} ${isChild ? "pl-6" : ""}`}>
+        {cellContent(row.activity)}
+      </td>
+      <td className={tdClass}>{cellContent(row.description)}</td>
+      <td className={tdClass}>{cellContent(row.speaker)}</td>
+      <td className={tdClass}>{cellContent(row.location)}</td>
+    </tr>
+  );
 
+  const mobileDetails = (row: ScheduleChildRow) => (
+    <>
+      {row.description && <p className="mt-1 whitespace-pre-line">{row.description}</p>}
+      {row.speaker && (
+        <p className="mt-1"><strong>Speaker / session leader:</strong> {row.speaker}</p>
+      )}
+      {row.location && (
+        <p className="mt-1 whitespace-pre-line"><strong>Location:</strong> {row.location}</p>
+      )}
+    </>
+  );
+
+  return (
+    <>
+      <div className="space-y-5 text-sm text-forest-deep md:hidden">
         {scheduleDays.map((day) => (
-          <Fragment key={day.title}>
-            <DayHeader>{day.title}</DayHeader>
-            <ColumnHeader />
-            {day.rows.map((row, index) => (
-              <tr key={`${day.title}-${row.activity}-${index}`}>
-                <td className={tdClass}>{cellContent(row.start)}</td>
-                <td className={tdClass}>{cellContent(row.finish)}</td>
-                <td className={tdClass}>{cellContent(row.duration)}</td>
-                <td className={`${tdClass} ${row.variant ? variantClasses[row.variant] : ""}`}>
-                  {cellContent(row.activity)}
-                </td>
-                <td className={tdClass}>{cellContent(row.description)}</td>
-                <td className={tdClass}>{cellContent(row.speaker)}</td>
-                <td className={tdClass}>{cellContent(row.location)}</td>
-              </tr>
-            ))}
-          </Fragment>
+          <section key={day.title}>
+            <h3 className="rounded bg-sky-blue/40 px-3 py-2 font-bold">{day.title}</h3>
+            <ul className="mt-2 space-y-2">
+              {day.rows.map((row, index) => (
+                <li key={`${row.activity}-${index}`} className="rounded border border-forest-deep/20 p-3">
+                  {row.start && (
+                    <p className="mb-1 text-xs tabular-nums">
+                      {row.start}{row.finish ? `–${row.finish}` : ""}{row.duration ? ` · ${row.duration}` : ""}
+                    </p>
+                  )}
+                  <h4 className={`rounded px-2 py-1 font-semibold ${row.variant ? variantClasses[row.variant] : ""}`}>
+                    {row.activity}
+                  </h4>
+                  {mobileDetails(row)}
+                  {row.children && (
+                    <ul className="mt-3 space-y-2 border-l-2 border-rose-200 pl-3">
+                      {row.children.map((child) => (
+                        <li key={child.activity} className="rounded bg-rose-50 p-2">
+                          <h5 className="font-semibold">{child.activity}</h5>
+                          {mobileDetails(child)}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </tbody>
-    </table>
+      </div>
+      <table className="hidden min-w-[1420px] w-full border-collapse bg-card text-left md:table">
+        <colgroup>
+          <col className="w-[80px]" />
+          <col className="w-[80px]" />
+          <col className="w-[105px]" />
+          <col className="w-[245px]" />
+          <col className="w-[560px]" />
+          <col className="w-[160px]" />
+          <col className="w-[190px]" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <td
+              rowSpan={2}
+              className="border border-forest-deep/30 bg-forest-primary/25 px-3 py-3 text-center text-sm font-bold text-forest-deep"
+            >
+              19-23 April 2027
+            </td>
+            <td
+              colSpan={6}
+              className="border border-forest-deep/30 bg-forest-primary/25 px-3 py-2 text-center text-sm font-bold uppercase text-forest-deep"
+            >
+              11th IRF World Ranger Congress - Program
+            </td>
+          </tr>
+          <tr>
+            <td
+              colSpan={6}
+              className="border border-forest-deep/30 bg-forest-primary/25 px-3 py-2 text-center text-sm font-semibold text-forest-deep"
+            >
+              "Recognising Rangers: Advancing the profession to safeguard our future"
+            </td>
+          </tr>
+
+          {scheduleDays.map((day) => (
+            <Fragment key={day.title}>
+              <DayHeader>{day.title}</DayHeader>
+              <ColumnHeader />
+              {day.rows.map((row, index) => (
+                <Fragment key={`${row.activity}-${index}`}>
+                  {renderRow(row)}
+                  {row.children?.map((child) => renderRow(child, true))}
+                </Fragment>
+              ))}
+            </Fragment>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 };
 
