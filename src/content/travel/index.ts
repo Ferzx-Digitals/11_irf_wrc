@@ -71,6 +71,7 @@ export interface VolunteerPark {
   name: string;
   emails: string[];
   url?: string;
+  badge: string;
 }
 
 export const VISA_PORTAL_URL =
@@ -318,48 +319,94 @@ export const emergencyNumbers: EmergencyNumber[] = [
 ];
 
 export const VOLUNTEER_PROGRAM_INFO = {
-  intro:
-    "Extend your trip beyond the congress: Argentina's national park administration (APN) welcomes volunteers, from 1 week up to 3 months, starting 24 April 2027. Lodging and insurance are provided by the park — volunteers cover their own food. Contact the park directly to apply.",
+  startDate: "24 April 2027",
+  duration: "1 week to 3 months",
+  subject: "Voluntariado post Congreso",
+  travel:
+    "Check distances and weather before choosing a park. Some parks are at the other end of Argentina and may require two flights.",
+  stay:
+    "The park provides lodging in the park or a nearby town, plus insurance. Volunteers cover their own food and may share a bedroom or house.",
+  experience:
+    "You will work alongside local rangers. The national park will issue a certificate.",
 };
 
 export const volunteerParks: VolunteerPark[] = [
   {
-    name: "Los Cardones",
+    name: "Parque Nacional Iguazú",
+    emails: ["Mbiondi@apn.gob.ar", "iguazu@apn.gob.ar"],
+    url: "https://www.argentina.gob.ar/parquesnacionales/nea/parque-nacional-iguazu",
+    badge: "iguazu.webp",
+  },
+  {
+    name: "Parque Nacional Los Cardones",
     emails: ["Edaher@apn.gob.ar", "loscardones@apn.gob.ar"],
     url: "https://www.argentina.gob.ar/parquesnacionales/region-noroeste/parque-nacional-los-cardones",
+    badge: "los-cardones.webp",
   },
   {
-    name: "Talampaya",
+    name: "Parque Nacional Talampaya",
     emails: ["Talampaya@apn.gob.ar"],
     url: "https://www.argentina.gob.ar/parquesnacionales/centro/parque-nacional-talampaya",
+    badge: "talampaya.webp",
   },
   {
-    name: "El Leoncito",
+    name: "Parque Nacional El Leoncito",
     emails: ["Snazar@apn.gob.ar", "elleoncito@apn.gob.ar"],
     url: "https://www.argentina.gob.ar/parquesnacionales/centro/parque-nacional-el-leoncito",
+    badge: "el-leoncito.webp",
   },
   {
-    name: "Quebrada del Condorito",
+    name: "Parque Nacional Quebrada del Condorito",
     emails: ["Quebradadelcondorito@apn.gob.ar", "nvallejo@apn.gob.ar"],
     url: "https://www.argentina.gob.ar/parquesnacionales/centro/parque-nacional-quebrada-del-condorito",
+    badge: "quebrada-del-condorito.webp",
   },
   {
-    name: "Sierra de las Quijadas",
+    name: "Parque Nacional Sierra de las Quijadas",
     emails: ["Arudy@apn.gob.ar", "sierradelasquijadas@apn.gob.ar"],
     url: "https://www.argentina.gob.ar/parquesnacionales/centro/parque-nacional-sierra-de-las-quijadas",
+    badge: "sierra-de-las-quijadas.webp",
   },
   {
-    name: "Pre-Delta",
+    name: "Parque Nacional Pre-Delta",
     emails: ["Predelta@apn.gob.ar"],
     url: "https://www.argentina.gob.ar/parquesnacionales/centro/parque-nacional-pre-delta",
+    badge: "pre-delta.webp",
   },
   {
-    name: "Campos del Tuyu",
+    name: "Parque Nacional El Palmar",
+    emails: ["Elpalmar@apn.gob.ar"],
+    url: "https://www.argentina.gob.ar/parquesnacionales/centro/parque-nacional-el-palmar",
+    badge: "el-palmar.webp",
+  },
+  {
+    name: "Parque Nacional Ciervo de los Pantanos",
+    emails: ["Ciervodelospantanos@apn.gob.ar", "tsorondo@apn.gob.ar"],
+    url: "https://www.argentina.gob.ar/parquesnacionales/centro/parque-nacional-ciervo-de-los-pantanos",
+    badge: "ciervo-de-los-pantanos.webp",
+  },
+  {
+    name: "Parque Nacional Campos del Tuyú",
     emails: ["Ljuber@apn.gob.ar", "camposdeltuyu@apn.gob.ar"],
+    url: "https://www.argentina.gob.ar/parquesnacionales/centro/parque-nacional-campos-del-tuyu",
+    badge: "campos-del-tuyu.webp",
   },
   {
-    name: "Patagonia",
+    name: "Parque Nacional Los Alerces",
+    emails: ["Losalerces@apn.gob.ar"],
+    url: "https://www.argentina.gob.ar/parquesnacionales/regionpatagonia/parque-nacional-los-alerces",
+    badge: "los-alerces.webp",
+  },
+  {
+    name: "Parque Nacional Patagonia",
     emails: ["voluntariospatagonia@apn.gob.ar", "ninsaurralde@apn.gob.ar"],
     url: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-patagonia",
+    badge: "patagonia.webp",
+  },
+  {
+    name: "Parque Nacional Los Glaciares",
+    emails: ["voluntariosglaciares@apn.gob.ar", "comunicacionglaciares@apn.gob.ar"],
+    url: "https://www.argentina.gob.ar/parquesnacionales/patagonia-austral/parque-nacional-los-glaciares",
+    badge: "los-glaciares.webp",
   },
 ];

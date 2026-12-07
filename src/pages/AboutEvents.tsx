@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Clock3, Mail } from "lucide-react";
 import PageHeroBanner from "@/components/common/PageHeroBanner";
 import { Button } from "@/components/ui/button";
 import {
@@ -223,63 +223,85 @@ const AboutEvents = () => {
           </div>
         </div>
 
-        {/* Volunteer in an Argentine National Park */}
-        <div className="mt-16">
-          <h2 className="mb-4 text-center text-3xl font-bold text-forest-deep">
-            Volunteer in an Argentine National Park
-          </h2>
-          <p className="mx-auto mb-8 max-w-3xl text-center text-forest-primary">
-            {VOLUNTEER_PROGRAM_INFO.intro}
-          </p>
+        <section id="volunteer" aria-labelledby="volunteer-title" className="mt-16 scroll-mt-24">
           <div className="overflow-hidden rounded-2xl border border-forest-light/30 bg-card/95 shadow-forest">
-            <table className="w-full">
-              <thead>
-                <tr className="bg-forest-mist/70 text-left">
-                  <th className="px-6 py-3 text-sm font-bold uppercase tracking-wide text-forest-deep">
-                    Park
-                  </th>
-                  <th className="px-6 py-3 text-sm font-bold uppercase tracking-wide text-forest-deep">
-                    Contact
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {volunteerParks.map((park, index) => (
-                  <tr
-                    key={park.name}
-                    className={index % 2 === 0 ? "bg-card" : "bg-forest-mist/20"}
-                  >
-                    <td className="px-6 py-3 text-sm font-semibold text-forest-deep">
-                      {park.url ? (
-                        <a
-                          href={park.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 underline decoration-dashed underline-offset-4"
-                        >
-                          {park.name}
-                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                        </a>
-                      ) : (
-                        park.name
-                      )}
-                    </td>
-                    <td className="px-6 py-3 text-sm text-forest-primary">
-                      {park.emails.map((email, i) => (
-                        <span key={email}>
-                          {i > 0 && " / "}
-                          <a href={`mailto:${email}`} className="font-semibold hover:underline">
-                            {email}
-                          </a>
-                        </span>
-                      ))}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="bg-forest-deep px-6 py-8 text-white sm:px-9">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-gold-warm">
+                After the Congress
+              </p>
+              <h2 id="volunteer-title" className="text-2xl font-bold sm:text-3xl">
+                Volunteer in an Argentine National Park
+              </h2>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                <span className="inline-flex items-center gap-2">
+                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                  From {VOLUNTEER_PROGRAM_INFO.startDate}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Clock3 className="h-4 w-4" aria-hidden="true" />
+                  {VOLUNTEER_PROGRAM_INFO.duration}
+                </span>
+              </div>
+            </div>
+            <div className="grid gap-6 p-6 text-sm leading-relaxed text-forest-deep sm:grid-cols-2 sm:p-9">
+              <div>
+                <h3 className="mb-2 text-base font-bold">How to apply</h3>
+                <p>{VOLUNTEER_PROGRAM_INFO.travel}</p>
+                <p className="mt-2">
+                  Email the park directly with your preferred dates. Use the subject{" "}
+                  <strong>{VOLUNTEER_PROGRAM_INFO.subject}</strong>.
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-2 text-base font-bold">What to expect</h3>
+                <p>{VOLUNTEER_PROGRAM_INFO.stay}</p>
+                <p className="mt-2">{VOLUNTEER_PROGRAM_INFO.experience}</p>
+              </div>
+            </div>
           </div>
-        </div>
+
+          <h3 className="mb-4 mt-8 text-xl font-bold text-forest-deep">Choose a park</h3>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {volunteerParks.map((park) => (
+              <li key={park.name} className="min-w-0 rounded-xl border border-forest-light/30 bg-card/95 p-4 shadow-forest">
+                <div className="mb-3 flex min-h-14 items-center gap-3">
+                  <img
+                    src={`/images/volunteer-parks/${park.badge}`}
+                    alt=""
+                    width={56}
+                    height={56}
+                    loading="lazy"
+                    className="h-14 w-14 shrink-0 object-contain"
+                  />
+                  <h4 className="min-w-0 text-sm font-bold leading-snug text-forest-deep">
+                    <a
+                      href={park.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-forest-light underline-offset-4 hover:decoration-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                    >
+                      {park.name}
+                      <ArrowUpRight className="ml-1 inline h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </h4>
+                </div>
+                <ul className="space-y-2 border-t border-forest-light/30 pt-3">
+                  {park.emails.map((email) => (
+                    <li key={email} className="flex items-start gap-2 text-sm text-forest-primary">
+                      <Mail className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <a
+                        href={`mailto:${email}?subject=${encodeURIComponent(VOLUNTEER_PROGRAM_INFO.subject)}`}
+                        className="min-w-0 break-all underline underline-offset-2 hover:text-forest-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                      >
+                        {email}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </section>
   );
