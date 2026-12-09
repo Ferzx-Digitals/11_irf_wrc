@@ -8,6 +8,14 @@
     {
       "source": "/about/events",
       "destination": "/index.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/submit",
+      "destination": "/index.html"
     }
   ]
 }
